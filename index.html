@@ -65,7 +65,7 @@
   <div class="min-h-[1024px] flex flex-col lg:flex-row contenedor-principal" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
     <!-- ==================== BARRA LATERAL (ESCRITORIO) ==================== -->
-    <aside class="barra-lateral">
+    <aside class="barra-lateral justify-between">
   <div>
     <div class="marca">
       <div class="marca-logo" aria-hidden="true">
@@ -94,6 +94,13 @@
       <a class="enlace-navegacion" href="#mi-perfil"><span class="icono-navegacion">♙</span>Mi Perfil</a>
     </nav>
   </div>
+
+  <footer class="mt-auto pt-gutter-lg border-t border-outline">
+    <button id="logout-btn" type="button" data-action="logout" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-surface-container text-on-surface border border-outline font-label text-label-lg px-gutter-lg py-2.5 rounded-full hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors">
+      <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+      <span>Cerrar sesi?n</span>
+    </button>
+  </footer>
 </aside>
 
     <!-- ==================== CONTENIDO PRINCIPAL ==================== -->
@@ -124,7 +131,7 @@
               <h2 id="hero-balance-label" class="font-body text-body-sm lg:text-body-md text-on-secondary/75">Saldo total consolidado</h2>
               <div class="flex items-center gap-gutter-md flex-wrap">
                 <data id="total-balance-value" value="4850000" data-balance="$ 4.850.000 COP" class="font-display text-display-lg-mobile lg:text-display-lg text-on-secondary tabular-nums">$ 4.850.000 COP</data>
-                <button id="toggle-balance-btn" type="button" data-action="toggle-balance" aria-controls="total-balance-value" aria-label="Ocultar saldo total" aria-pressed="false" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container/10 text-on-secondary hover:bg-surface-container/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors shrink-0">
+                <button id="toggle-balance-btn" type="button" data-action="toggle-balance" aria-controls="total-balance-value savings-balance-value checking-balance-value" aria-label="Ocultar saldo total" aria-pressed="false" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container/10 text-on-secondary hover:bg-surface-container/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors shrink-0">
                   <span id="toggle-balance-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
                 </button>
               </div>
@@ -139,6 +146,43 @@
               <li class="min-w-0"><a href="#depositar" data-page="depositar" class="h-full min-h-[120px] bg-surface-container border border-outline rounded-lg p-4 lg:p-gutter-lg shadow-[0_2px_10px_rgba(44,42,41,0.04)] hover:shadow-[0_8px_24px_rgba(44,42,41,0.08)] hover:border-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-all flex flex-col justify-between gap-4 lg:gap-gutter-lg"><span class="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0" aria-hidden="true"><i class="bi bi-arrow-down-left text-xl lg:text-2xl"></i></span><span><span class="font-title text-title-md text-on-surface block">Depositar</span><span class="font-body text-body-sm text-on-surface-variant block">Ingresar dinero a tu cuenta</span></span></a></li>
               <li class="min-w-0"><a href="#retirar" data-page="retirar" class="h-full min-h-[120px] bg-surface-container border border-outline rounded-lg p-4 lg:p-gutter-lg shadow-[0_2px_10px_rgba(44,42,41,0.04)] hover:shadow-[0_8px_24px_rgba(44,42,41,0.08)] hover:border-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-all flex flex-col justify-between gap-4 lg:gap-gutter-lg"><span class="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0" aria-hidden="true"><i class="bi bi-cash-stack text-xl lg:text-2xl"></i></span><span><span class="font-title text-title-md text-on-surface block">Retirar</span><span class="font-body text-body-sm text-on-surface-variant block">Retiro de cuenta propia</span></span></a></li>
               <li class="min-w-0"><a href="#historial" data-page="historial" class="h-full min-h-[120px] bg-surface-container border border-outline rounded-lg p-4 lg:p-gutter-lg shadow-[0_2px_10px_rgba(44,42,41,0.04)] hover:shadow-[0_8px_24px_rgba(44,42,41,0.08)] hover:border-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-all flex flex-col justify-between gap-4 lg:gap-gutter-lg"><span class="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0" aria-hidden="true"><i class="bi bi-receipt text-xl lg:text-2xl"></i></span><span><span class="font-title text-title-md text-on-surface block">Historial</span><span class="font-body text-body-sm text-on-surface-variant block">Ver todos tus movimientos</span></span></a></li>
+            </ul>
+          </section>
+
+          <!-- 3. Cuentas: data-* deja los saldos listos para datos futuros. -->
+          <section aria-labelledby="accounts-heading" class="flex flex-col gap-3 lg:gap-gutter-md">
+            <h2 id="accounts-heading" class="font-headline text-headline-md text-on-surface">Tus cuentas</h2>
+            <ul class="grid grid-cols-1 md:grid-cols-2 gap-4 m-0 p-0 list-none">
+              <li>
+                <article class="h-full min-h-[108px] bg-surface-container border border-outline rounded-lg p-4 lg:p-gutter-lg shadow-[0_2px_10px_rgba(44,42,41,0.04)] flex flex-col justify-between gap-4">
+                  <header class="flex items-center justify-between gap-gutter-sm">
+                    <h3 class="font-title text-title-md text-on-surface tabular-nums">Cuenta de Ahorros **** 2345</h3>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">
+                      <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                      Activa
+                    </span>
+                  </header>
+                  <div>
+                    <p class="font-body text-body-sm text-on-surface-variant">Saldo disponible</p>
+                    <data id="savings-balance-value" value="3200000" data-balance="$ 3.200.000" class="account-balance font-headline text-headline-lg text-on-surface tabular-nums block">$ 3.200.000</data>
+                  </div>
+                </article>
+              </li>
+              <li>
+                <article class="h-full min-h-[108px] bg-surface-container border border-outline rounded-lg p-4 lg:p-gutter-lg shadow-[0_2px_10px_rgba(44,42,41,0.04)] flex flex-col justify-between gap-4">
+                  <header class="flex items-center justify-between gap-gutter-sm">
+                    <h3 class="font-title text-title-md text-on-surface tabular-nums">Cuenta Corriente **** 8910</h3>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">
+                      <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                      Activa
+                    </span>
+                  </header>
+                  <div>
+                    <p class="font-body text-body-sm text-on-surface-variant">Saldo disponible</p>
+                    <data id="checking-balance-value" value="1650000" data-balance="$ 1.650.000" class="account-balance font-headline text-headline-lg text-on-surface tabular-nums block">$ 1.650.000</data>
+                  </div>
+                </article>
+              </li>
             </ul>
           </section>
 
