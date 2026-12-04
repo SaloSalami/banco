@@ -1,0 +1,270 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+.contenedor-principal {
+  display: flex;
+  min-height: 100vh;
+}
+
+.barra-lateral {
+  width: 264px;
+  min-height: 100vh;
+  padding: 16px;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  border-right: 1px solid #e5e5e5;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.marca-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: #2c2a29;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+}
+
+.marca-logo span {
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: #fdda24;
+}
+
+.marca-nombre,
+.marca-subtitulo {
+  margin: 0;
+}
+
+.marca-nombre {
+  color: #2c2a29;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.marca-subtitulo {
+  margin-top: 3px;
+  color: #6e6a65;
+  font-size: 12px;
+}
+
+.navegacion {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.enlace-navegacion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 24px;
+  color: #4f4b47;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.enlace-navegacion:hover {
+  background-color: #f0efed;
+}
+
+.enlace-navegacion.activo {
+  background-color: #fdda24;
+  color: #2c2a29;
+}
+
+.icono-navegacion {
+  width: 18px;
+  text-align: center;
+}
+
+.contenido-principal {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 768px) {
+  .contenedor-principal {
+    flex-direction: column;
+  }
+
+  .barra-lateral {
+    width: 100%;
+    min-height: auto;
+    border-right: 0;
+    border-bottom: 1px solid #e5e5e5;
+  }
+
+  .navegacion {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+.perfil-usuario {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding: 10px;
+  background-color: #fafafa;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+}
+
+.avatar-usuario {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #fdda24;
+  color: #2c2a29;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.nombre-usuario,
+.tipo-usuario {
+  margin: 0;
+}
+
+.nombre-usuario {
+  color: #2c2a29;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.tipo-usuario {
+  margin-top: 3px;
+  color: #6e6a65;
+  font-size: 11px;
+}
+
+.contenido-principal {
+  display: flex;
+  flex-direction: column;
+}
+
+.barra-superior {
+  min-height: 64px;
+  padding: 12px 24px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e5e5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.saludo h1,
+.saludo p {
+  margin: 0;
+}
+
+.saludo h1 {
+  color: #2c2a29;
+  font-size: 20px;
+}
+
+.saludo p {
+  margin-top: 3px;
+  color: #6e6a65;
+  font-size: 12px;
+}
+
+.etiqueta-practica {
+  margin: 0;
+  padding: 7px 12px;
+  border-radius: 20px;
+  background-color: #e6f9f3;
+  color: #005235;
+  font-size: 12px;
+}
+
+@media (max-width: 768px) {
+  .barra-superior {
+    padding: 12px 16px;
+  }
+}
+.tarjeta-saldo {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 24px;
+  padding: 24px;
+  border-radius: 14px;
+  background-color: #2c2a29;
+  color: #ffffff;
+}
+
+.tarjeta-saldo::after {
+  content: "";
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  top: 34px;
+  right: -95px;
+  border: 1px solid rgba(253, 218, 36, 0.45);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.texto-saldo {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 8px;
+  color: #e8e5e2;
+  font-size: 13px;
+}
+
+.fila-saldo {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.valor-saldo {
+  margin: 0;
+  color: #ffffff;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.boton-saldo {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background-color: #484543;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .tarjeta-saldo {
+    padding: 20px;
+  }
+
+  .valor-saldo {
+    font-size: 25px;
+  }
+}
