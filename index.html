@@ -186,6 +186,48 @@
             </ul>
           </section>
 
+          <!-- 4. Ultimos movimientos: data-* deja la lista lista para datos del servidor. -->
+          <section aria-labelledby="recent-activity-heading" class="flex flex-col gap-3 lg:gap-gutter-md">
+            <h2 id="recent-activity-heading" class="font-headline text-headline-md text-on-surface">&#218;ltimos 5 movimientos</h2>
+            <ol class="m-0 p-0 list-none bg-surface-container border border-outline rounded-lg overflow-hidden shadow-[0_2px_10px_rgba(44,42,41,0.04)]">
+              <li data-transaction-id="tx-001" data-transaction-type="income" class="flex items-center justify-between gap-3 px-4 py-4 lg:px-gutter-lg hover:bg-surface-container-low transition-colors">
+                <div class="flex items-center gap-gutter-md min-w-0">
+                  <span class="w-10 h-10 rounded-full bg-success-container text-success flex items-center justify-center shrink-0" aria-hidden="true"><i class="bi bi-arrow-down-left"></i></span>
+                  <div class="min-w-0"><p class="font-label text-label-lg text-on-surface truncate">Transferencia recibida</p><time datetime="2026-12-02" class="font-body text-body-sm text-on-surface-variant tabular-nums block">02 dic 2026</time></div>
+                </div>
+                <data value="500000" class="font-label text-label-lg text-success tabular-nums shrink-0">+$ 500.000</data>
+              </li>
+              <li data-transaction-id="tx-002" data-transaction-type="withdrawal" class="flex items-center justify-between gap-3 px-4 py-4 lg:px-gutter-lg hover:bg-surface-container-low transition-colors">
+                <div class="flex items-center gap-gutter-md min-w-0">
+                  <span class="w-10 h-10 rounded-full bg-error-container text-error flex items-center justify-center shrink-0" aria-hidden="true"><i class="bi bi-cash"></i></span>
+                  <div class="min-w-0"><p class="font-label text-label-lg text-on-surface truncate">Retiro cajero</p><time datetime="2026-12-01" class="font-body text-body-sm text-on-surface-variant tabular-nums block">01 dic 2026</time></div>
+                </div>
+                <data value="-120000" class="font-label text-label-lg text-error tabular-nums shrink-0">-$ 120.000</data>
+              </li>
+              <li data-transaction-id="tx-003" data-transaction-type="payment" class="flex items-center justify-between gap-3 px-4 py-4 lg:px-gutter-lg hover:bg-surface-container-low transition-colors">
+                <div class="flex items-center gap-gutter-md min-w-0">
+                  <span class="w-10 h-10 rounded-full bg-error-container text-error flex items-center justify-center shrink-0" aria-hidden="true"><i class="bi bi-lightning-charge"></i></span>
+                  <div class="min-w-0"><p class="font-label text-label-lg text-on-surface truncate">Pago PSE &mdash; Servicios P&uacute;blicos</p><time datetime="2026-11-30" class="font-body text-body-sm text-on-surface-variant tabular-nums block">30 nov 2026</time></div>
+                </div>
+                <data value="-185400" class="font-label text-label-lg text-error tabular-nums shrink-0">-$ 185.400</data>
+              </li>
+              <li data-transaction-id="tx-004" data-transaction-type="income" class="flex items-center justify-between gap-3 px-4 py-4 lg:px-gutter-lg hover:bg-surface-container-low transition-colors">
+                <div class="flex items-center gap-gutter-md min-w-0">
+                  <span class="w-10 h-10 rounded-full bg-success-container text-success flex items-center justify-center shrink-0" aria-hidden="true"><i class="bi bi-cash-stack"></i></span>
+                  <div class="min-w-0"><p class="font-label text-label-lg text-on-surface truncate">Dep&oacute;sito n&oacute;mina</p><time datetime="2026-11-28" class="font-body text-body-sm text-on-surface-variant tabular-nums block">28 nov 2026</time></div>
+                </div>
+                <data value="2450000" class="font-label text-label-lg text-success tabular-nums shrink-0">+$ 2.450.000</data>
+              </li>
+              <li data-transaction-id="tx-005" data-transaction-type="purchase" class="flex items-center justify-between gap-3 px-4 py-4 lg:px-gutter-lg hover:bg-surface-container-low transition-colors">
+                <div class="flex items-center gap-gutter-md min-w-0">
+                  <span class="w-10 h-10 rounded-full bg-error-container text-error flex items-center justify-center shrink-0" aria-hidden="true"><i class="bi bi-bag"></i></span>
+                  <div class="min-w-0"><p class="font-label text-label-lg text-on-surface truncate">Compra tarjeta d&eacute;bito</p><time datetime="2026-11-27" class="font-body text-body-sm text-on-surface-variant tabular-nums block">27 nov 2026</time></div>
+                </div>
+                <data value="-94600" class="font-label text-label-lg text-error tabular-nums shrink-0">-$ 94.600</data>
+              </li>
+            </ol>
+          </section>
+
         </div>
       </main>
 
